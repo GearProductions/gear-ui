@@ -1,0 +1,11 @@
+Gear UI (the gear-ui crate: the Gear look, a node canvas, graph layout, control maps)
+Copyright 2026 Gear Productions
+
+This product includes software developed by Gear Productions.
+
+"Gear" and the Gear logos are names and marks of Gear Productions. The licence does not grant
+the right to use them, except to say where the software comes from.
+
+The fonts in assets/fonts are not Gear Productions' work. Inter (Copyright The Inter Project Authors) and
+JetBrains Mono (Copyright The JetBrains Mono Project Authors) are under the SIL Open Font License 1.1; the
+licence of each is beside it (Inter-OFL.txt, JetBrainsMono-OFL.txt). An app that embeds them ships those two files.

@@ -1,0 +1,29 @@
+[package]
+name = "gear-ui"
+description = "Gear: what the apps' interfaces share (the Gear look and its fonts, a node canvas and its nodes' shapes, graph layout, control ids, a guide, defaults on double-click), on egui alone"
+version = "0.3.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+repository = "https://github.com/GearProductions/gear-ui"
+rust-version = "1.90"
+
+[dependencies]
+# egui alone (no eframe, no renderer), on the line the app is on: one of the two features below. Two requirements and
+# not one range: with a range, cargo gives this crate the newest egui whatever the app has, and the two do not mix.
+egui_036 = { package = "egui", version = "0.36", default-features = false, optional = true }
+egui_037 = { package = "egui", version = "0.37", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+# The guide's steps and its report, as the apps' agents send and read them.
+serde_json = "1"
+
+[features]
+default = ["fonts", "egui-0-37"]
+# The egui line: exactly one. An app on 0.36 takes `default-features = false, features = ["fonts", "egui-0-36"]`.
+egui-0-37 = ["dep:egui_037"]
+egui-0-36 = ["dep:egui_036"]
+# Inter and JetBrains Mono embedded in the binary (about 0.7 MB), and `theme::install_fonts`.
+fonts = []
+
+[profile.release]
+debug = "line-tables-only"
